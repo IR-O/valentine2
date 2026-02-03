@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine Proposal 💘</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@700;900&family=Rubik+Spray+Paint&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  height:100vh;
+  overflow:hidden;
+  background:linear-gradient(135deg,#ff2d55,#ff6fd8,#8e2de2);
+  font-family:'Poppins',sans-serif;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:#fff;
+}
+
+/* Floating Hearts */
+.hearts span{
+  position:absolute;
+  bottom:-50px;
+  font-size:20px;
+  animation:floatUp linear infinite;
+  opacity:0.8;
+}
+
+@keyframes floatUp{
+  from{transform:translateY(0) rotate(0deg);}
+  to{transform:translateY(-120vh) rotate(360deg);}
+}
+
+/* Main Box */
+.container{
+  text-align:center;
+  padding:20px;
+  z-index:10;
+}
+
+h1{
+  font-size:2.2rem;
+  font-weight:900;
+  text-shadow:0 0 15px #ffb3ff;
+  animation:pulse 2s infinite;
+}
+
+@keyframes pulse{
+  0%,100%{transform:scale(1);}
+  50%{transform:scale(1.05);}
+}
+
+/* Buttons */
+.buttons{
+  margin-top:25px;
+  position:relative;
+  height:120px;
+}
+
+button{
+  padding:15px 35px;
+  font-size:1.2rem;
+  font-weight:800;
+  border:none;
+  border-radius:50px;
+  cursor:pointer;
+  position:absolute;
+}
+
+#yes{
+  left:50%;
+  transform:translateX(-50%);
+  background:linear-gradient(45deg,#ff0844,#ffb199);
+  color:#fff;
+  box-shadow:0 0 20px #ffb3ff;
+}
+
+#yes:active{
+  transform:translateX(-50%) scale(0.95);
+}
+
+#no{
+  background:#222;
+  color:#fff;
+}
+
+/* Celebration Screen */
+#celebration{
+  display:none;
+  position:absolute;
+  inset:0;
+  background:radial-gradient(circle,#ff5edf,#8e2de2);
+  z-index:20;
+  text-align:center;
+  overflow:hidden;
+}
+
+#celebration h2{
+  margin-top:30px;
+  font-size:2.5rem;
+  font-family:'Rubik Spray Paint',cursive;
+  animation:zoomIn 1s ease;
+}
+
+@keyframes zoomIn{
+  from{transform:scale(0);opacity:0;}
+  to{transform:scale(1);opacity:1;}
+}
+
+/* GIFS */
+.gifs img{
+  width:120px;
+  margin:10px;
+  animation:bounce 1.5s infinite;
+}
+
+@keyframes bounce{
+  0%,100%{transform:translateY(0);}
+  50%{transform:translateY(-15px);}
+}
+
+/* Heart Rain */
+.heart-rain span{
+  position:absolute;
+  top:-10px;
+  font-size:24px;
+  animation:rain linear infinite;
+}
+
+@keyframes rain{
+  to{transform:translateY(120vh);}
+}
+</style>
+</head>
+
+<body>
+
+<!-- Floating Hearts -->
+<div class="hearts"></div>
+
+<div class="container" id="question">
+  <h1>PREETI,<br>WILL YOU BE MY VALENTINE? 💖</h1>
+
+  <div class="buttons">
+    <button id="yes">YES 💘</button>
+    <button id="no">NO 😏</button>
+  </div>
+</div>
+
+<!-- Celebration -->
+<div id="celebration">
+  <h2>I KNEW YOU LOVE ME 💞</h2>
+
+  <div class="gifs">
+    <img src="https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif">
+    <img src="https://media.giphy.com/media/26BRv0ThflsHCqDrG/giphy.gif">
+    <img src="https://media.giphy.com/media/3oriO0OEd9QIDdllqo/giphy.gif">
+  </div>
+
+  <div class="heart-rain"></div>
+</div>
+
+<script>
+/* Floating hearts background */
+const hearts = ["❤️","💖","💘","💝","💕","💞","💓"];
+const heartBox = document.querySelector(".hearts");
+
+for(let i=0;i<50;i++){
+  let s=document.createElement("span");
+  s.innerText=hearts[Math.floor(Math.random()*hearts.length)];
+  s.style.left=Math.random()*100+"vw";
+  s.style.fontSize=(14+Math.random()*20)+"px";
+  s.style.animationDuration=(5+Math.random()*7)+"s";
+  heartBox.appendChild(s);
+}
+
+/* NO button escape */
+const noBtn=document.getElementById("no");
+
+function moveNo(){
+  noBtn.style.left=Math.random()*70+"%";
+  noBtn.style.top=Math.random()*60+"px";
+}
+
+noBtn.addEventListener("mouseover",moveNo);
+noBtn.addEventListener("touchstart",moveNo);
+
+/* YES click */
+document.getElementById("yes").onclick=()=>{
+  document.getElementById("question").style.display="none";
+  document.getElementById("celebration").style.display="block";
+  startHeartRain();
+}
+
+/* Heart Rain */
+function startHeartRain(){
+  const rain=document.querySelector(".heart-rain");
+  setInterval(()=>{
+    let h=document.createElement("span");
+    h.innerText=hearts[Math.floor(Math.random()*hearts.length)];
+    h.style.left=Math.random()*100+"vw";
+    h.style.animationDuration=(3+Math.random()*3)+"s";
+    rain.appendChild(h);
+    setTimeout(()=>h.remove(),6000);
+  },200);
+}
+</script>
+
+</body>
+</html>
